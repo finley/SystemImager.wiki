@@ -1,0 +1,11 @@
+== Ubuntu and Debian ==
+1. Add the repo to your system (just scrape-n-paste this whole chunk): 
+
+<pre>
+REPOFILE=systemimager.org-stable.list
+#
+# Optionally use the testing repo (only recommended if advised by one of our developers)
+#REPOFILE=systemimager.org-testing.list
+URL=http://download.systemimager.org/sources.list.d/$REPOFILE
+wget $URL -O /etc/apt/sources.list.d/$REPOFILE
+</pre>

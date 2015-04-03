@@ -1,5 +1,5 @@
 Welcome to the SystemImager wiki!
 
-http://en.wikipedia.org/wiki/SystemImager
+[[Download and Install|Download]]
 
-http://systemimager.org/
+For more information, please see:  http://systemimager.org/

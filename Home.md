@@ -1,3 +1,5 @@
+![SystemImager logo](http://systemimager.org/images/systemimager-488x89.png)
+
 **SystemImager is software that automates Linux installs, software distribution, and production deployment.**
 
 SystemImager makes it easy to do automated installs (clones), software distribution, content or data distribution, configuration changes, and operating system updates to your network of Linux machines. You can even update from one Linux release version to another!

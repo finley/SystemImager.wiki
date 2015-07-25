@@ -1,16 +1,14 @@
-__NOTOC__
-== Add the repo to your system == 
+## Add the repo to your system
 
-=== Recommended Method ===
 Just copy and paste this one-liner to install the repo config file:
 <pre>
 wget http://download.systemimager.org/install-repo.sh -O - | sudo sh
 </pre>
 
-=== Alternate Method ===
+### Alternate Method 
 Choose the appropriate chunk below, then scrape and paste the entire chunk at once.  No need to do one line at a time.
 
-==== Ubuntu and Debian ====
+#### Ubuntu and Debian 
 <pre>
 # choose either the stable or testing repo
 REPO=stable
@@ -20,7 +18,7 @@ sudo wget $URL -O /etc/apt/sources.list.d/$REPOFILE
 wget http://systemimager.org/pub/brian@thefinleys.com.gpg.key -O - | sudo apt-key add -
 </pre>
 
-==== Red Hat, CentOS, and friends ====
+#### Red Hat, CentOS, and friends 
 <pre>
 # choose either the stable or testing repo
 REPO=stable

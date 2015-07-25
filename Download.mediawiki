@@ -1,3 +1,4 @@
+__NOTOC__
 == Add the repo to your system == 
 
 === Recommended Method ===

@@ -30,3 +30,5 @@ curl --url $URL --output $REPOFILE
 rpm --import http://systemimager.org/pub/brian@thefinleys.com.gpg.key 
 </pre>    
    
+### Browse the Repo ###
+http://systemimager.org/pub/

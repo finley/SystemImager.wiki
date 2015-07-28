@@ -8,6 +8,6 @@ It can also be used to ensure safe production deployments. By saving your curren
 
 Some typical environments include: Internet server farms, database server farms, high performance clusters, computer labs, and corporate desktop environments. 
 
-[[Download and Install|Download]]
+[[Download and Install|Package Repository]]
 
 For more information, please see:  http://systemimager.org/

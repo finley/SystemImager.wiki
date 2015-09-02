@@ -8,6 +8,10 @@ It can also be used to ensure safe production deployments. By saving your curren
 
 Some typical environments include: Internet server farms, database server farms, high performance clusters, computer labs, and corporate desktop environments. 
 
-[[Download and Install|Package Repository]]
+[Download and Install](https://github.com/finley/SystemImager/wiki/Package-Repository)
 
-For more information, please see:  http://systemimager.org/
+Also see:
+* [GPFS Goodies](https://github.com/finley/GPFS-Goodies/wiki)
+* [HPC Goodies](https://github.com/finley/HPC-Goodies/wiki)
+* [Simple State Manager](https://github.com/finley/SSM)
+* [SystemImager](https://github.com/finley/SystemImager/wiki)

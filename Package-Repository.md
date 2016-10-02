@@ -2,7 +2,7 @@
 
 Simple style -- just copy and paste this one-liner to install the repo config file:
 <pre>
-wget http://systemimager.org/install-repo.sh -O - | sudo sh
+curl -s http://systemimager.org/install-repo.sh | sudo sh
 </pre>
 
 ### Alternate Method 

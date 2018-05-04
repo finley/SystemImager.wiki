@@ -2,7 +2,7 @@
 
 Simple style -- just copy and paste this one-liner to install the repo config file:
 <pre>
-curl -s http://systemimager.org/install-repo.sh | sudo sh
+curl -s http://download.systemimager.org/install-repo.sh | sudo sh
 </pre>
 
 ### Alternate Method 
@@ -15,7 +15,7 @@ REPO=stable
 REPOFILE=systemimager.org-$REPO.list
 URL=http://download.systemimager.org/sources.list.d/$REPOFILE
 sudo wget $URL -O /etc/apt/sources.list.d/$REPOFILE
-wget http://systemimager.org/pub/brian@thefinleys.com.gpg.key -O - | sudo apt-key add -
+wget http://download.systemimager.org/pub/brian@thefinleys.com.gpg.key -O - | sudo apt-key add -
 </pre>
 
 #### Red Hat, CentOS, and friends 
@@ -27,8 +27,8 @@ RELEASE=$(uname -r | sed -r -e 's/.*((el|fc)[0-9]+).*/\1/')
 URL=http://download.systemimager.org/pub/yum.repos.d/$REPOFILE.$RELEASE
 cd /etc/yum.repos.d/
 curl --url $URL --output $REPOFILE
-rpm --import http://systemimager.org/pub/brian@thefinleys.com.gpg.key 
+rpm --import http://download.systemimager.org/pub/brian@thefinleys.com.gpg.key 
 </pre>    
    
 ### Browse the Repo ###
-http://systemimager.org/pub/
+http://download.systemimager.org/pub/

@@ -1,7 +1,9 @@
 ## Videos (V5.0.0-pre)
-A video of SystemImager V5 (pre) installing a cluster node and doing directboot at the end. (No reboot between install and production state).
+
+[SystemImager video](http://olivier.lahaye1.free.fr/SystemImager/Videos/20180403_SystemImager_directboot.webm)
+ installing a cluster node and doing directboot at the end. (No reboot between install and production state).
 [[http://svn.oscar.openclustergroup.org/pkgs/downloads/screenshots/20180403_SystemImager_directboot.png|SystemImager directboot video]]
-[SystemImager directboot demo](http://olivier.lahaye1.free.fr/SystemImager/Videos/20180403_SystemImager_directboot.webm|directboot demo)
+
 
 ## Screenshots (V5.0.0-pre)
 

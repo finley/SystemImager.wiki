@@ -1,7 +1,9 @@
 # SystemImager v5 pre imager parameters
 
 __Note: not all parameters are available depending on the way you specify them.
-Parameters are stored in /tmp/variables.txt and are accessible to pre-install main-install and post-install scripts.
+si.<parameter> is used on PXE cmdline
+shell variable can be used in file specified by si.config or in local.cfg. Some of them can be updated in pre-install main-install and post-install scripts. Depending of the imaging progress, updating some variables can be a non-sense (changign DL_PROTOCOL has no meaning except in local.cfg, changing IMAGENAME in post-install ahs no meaning either for instance)
+Parameters are stored in /tmp/variables.txt and are accessible to pre-install main-install and post-install scripts suring imaging.
 
 ## si.debug (default: "n")
 - enable/disable debug messages.

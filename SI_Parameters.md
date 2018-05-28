@@ -5,5 +5,5 @@ Parameters are stored in /tmp/variables.txt and are accessible to pre-install ma
 
 ## si.debug (default: "n")
 - enable/disable debug messages.
-  => Shell variable **$DEBUG**
+  - Shell variable **$DEBUG**
 

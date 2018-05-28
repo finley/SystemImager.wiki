@@ -52,10 +52,29 @@
 - Using mksiimage from systeminstaller-oscar package
 
 ## Deploying the image
-- 1st of all
+- Prerequisites:
+  - dhcp server is up and running
+  - rsyncd is up and running
+  - an image exists in /var/lib/systemimager/images/<imagename>
+  - a disk layout exists in /var/lib/systemimager/scripts/disks-layouts/<name>.xml
+  - at least si.config= is set in pxe cmdline and a /var/lib/systemimager/scripts/configs/<name>.conf exists and has $IMAGENAME set
+    or si.image-name= is set in pxe cmdline
+  - no firwall blocks rsync and other systemimager ports
+- boot the client using PXE (usually, if PXE boot is not default, pressing F12 at bios boot enables PXE boot)
+  in PXE menu, choose the apropriate entry you've defined. It should load systemimager imager initramfs.
+  - steps:
+    - read cmdline parameters from PXE
+    - runs pre-install scripts if any
+    - format disk
+    - runs main-install if one is defined or if a scrit name matches hostname
+    - install any mdraid or/and lvm configs in imaged system
+    - installs bootloader
+    - runs post-install scripts
+    - execute post imaging action (either wait, reboot, shutdown of finish booting if modules installed on client matche imager kenrel).
 
 ## Monitoring the deployment
 - si_monitor_tk
+  Runs this command from server to see imaging progress and see remotely what the console prints on the client being imaged.
 
 ## More
 - recreating a new systemimager boot initrd using si_mkbootpackage

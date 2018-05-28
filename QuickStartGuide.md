@@ -36,7 +36,7 @@
   - configs directory: /var/lib/systemimager/scripts/configs/
     it contains files with systemimager variables similar to local.cfg except that it's not local ;-)
     The file is retreived once network is established. it is either specified using the si.config= PXE cmdline parameter or if a ${IMAGENAME}.conf exists in this directory, then it is read.
-    example: [see template](https://github.com/finley/SystemImager/blob/master/etc/autoinstallscript.template)
+    example: [see template](https://github.com/finley/SystemImager/blob/initrd-from-imageserver-and-dont-package-initrd/etc/autoinstallconf.template)
 
   - disks-layouts directory: /var/lib/systemimager/scripts/disks-layouts
     it contains files with disks layout in xml format.

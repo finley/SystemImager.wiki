@@ -5,5 +5,8 @@ Parameters are stored in /tmp/variables.txt and are accessible to pre-install ma
 
 ## si.debug (default: "n")
 - enable/disable debug messages.
-  - Shell variable **$DEBUG**
+  - Shell variable: **$DEBUG**
 
+## si.config (no default)
+- maging config file. **overrides cmdline variables**
+  - Shell variable: $SIS_CONFIG

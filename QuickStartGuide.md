@@ -40,10 +40,11 @@
   - disks-layouts directory: /var/lib/systemimager/scripts/disks-layouts
     it contains files with disks layout in xml format.
     man autoinstallscript.conf for description of format.
-    example: 
+    example (see template): /etc/systemimager/autoinstallconf.template
 
   - local.cfg (deprecated but still supported)
     Same as above except it is read from old hard drive or from a floppy (USB stick will be supported later).
+    example: /usr/share/doc/systemimager-server/local.cfg
 
 
 ## Creating the image

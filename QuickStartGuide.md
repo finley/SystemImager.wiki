@@ -36,11 +36,12 @@
   - configs directory: /var/lib/systemimager/scripts/configs/
     it contains files with systemimager variables similar to local.cfg except that it's not local ;-)
     The file is retreived once network is established. it is either specified using the si.config= PXE cmdline parameter or if a ${IMAGENAME}.conf exists in this directory, then it is read.
+    example: [see template](https://github.com/finley/SystemImager/blob/master/doc/examples/autoinstallscript.conf-lvm_over_raid)
 
   - disks-layouts directory: /var/lib/systemimager/scripts/disks-layouts
     it contains files with disks layout in xml format.
     man autoinstallscript.conf for description of format.
-    example (see template): /etc/systemimager/autoinstallconf.template
+    example ([complex one](https://github.com/finley/SystemImager/blob/master/doc/examples/autoinstallscript.conf-lvm_over_raid))
 
   - local.cfg (deprecated but still supported)
     Same as above except it is read from old hard drive or from a floppy (USB stick will be supported later).

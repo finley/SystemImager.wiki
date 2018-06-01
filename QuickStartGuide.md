@@ -66,11 +66,12 @@
   - steps:
     - read cmdline parameters from PXE
     - runs pre-install scripts if any
-    - format disk
+    - format disk (and mount partitions to /sysroot
     - runs main-install if one is defined or if a scrit name matches hostname
     - install any mdraid or/and lvm configs in imaged system
     - installs bootloader
     - runs post-install scripts
+    - Unmount /sysroot and its dependancies
     - execute post imaging action (either wait, reboot, shutdown of finish booting if modules installed on client matche imager kenrel).
 
 ## Monitoring the deployment

@@ -23,7 +23,7 @@
   - /usr/sbin/si_mkbootserver
 
 - Rsync
-  - si_mkrsyncd_conf (you should have /etc/systemimager/rsync_stubs/40yourimagename created, /etc/systemimager/rsyncd.conf updated and rsync daemon running the systemimager rsync configuration.)
+  - si_mkrsyncd_conf (you should have /etc/systemimager/rsync_stubs/40&lt;yourimagename&gt; created, /etc/systemimager/rsyncd.conf updated and rsync daemon running the systemimager rsync configuration.)
 
 - Systemimager parameters:
   => Systemimager supports multiple ways to specify parameters.
@@ -60,7 +60,7 @@
   - a disk layout exists in /var/lib/systemimager/scripts/disks-layouts/&lt;name&gt;.xml
   - at least si.config= is set in pxe cmdline and a /var/lib/systemimager/scripts/configs/&lt;name&gt;.conf exists and has $IMAGENAME set
     or si.image-name= is set in pxe cmdline
-  - no firwall blocks rsync and other systemimager ports
+  - no firewall blocks rsync and other systemimager ports
 - boot the client using PXE (usually, if PXE boot is not default, pressing F12 at bios boot enables PXE boot).
   In PXE menu, choose the appropriate entry you've defined. It should load systemimager imager initramfs.
   - steps performed by the imager:

@@ -1,7 +1,7 @@
 # Quick start guide for SystemImager v5 pre
 
 ## Requirements
-- An installed and supported distro (CentOS-6, CentOS-7, Fedora-27, Fedora-28)
+- An installed and supported distro (CentOS-6, CentOS-7, Fedora-27, Fedora-28, SuSE-42)
 - all packages needed for booting a network client:
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
 - systemimager packages (deb needs packaging update)
@@ -11,19 +11,19 @@
 
 ## Configurations
 - /etc/systemimager/systemimager.conf
-  => Check if all default values suit your needs and filesystem hierarchy.
+  => Check if all default values suit your needs and filesystem hierarchy is correct.
 
 - DHCP
   - /usr/sbin/si_mkdhcpserver
     => This will produce a /etc/dhcp/dhcpd.conf file. Check it and tweak it for your needs, then restart the dhcpd service
     on systemd: systemctl restart dhcpd.service
-    on init.d: service dhcpd restard
+    on init.d: service dhcpd restart
 
 - PXE
   - /usr/sbin/si_mkbootserver
 
 - Rsync
-  - si_mkrsyncd_conf
+  - si_mkrsyncd_conf (you should have /etc/systemimager/rsync_stubs/40yourimagename created, /etc/systemimager/rsyncd.conf updated and rsync daemon running the systemimager rsync configuration.)
 
 - Systemimager parameters:
   => Systemimager supports multiple ways to specify parameters.
@@ -56,17 +56,17 @@
 - Prerequisites:
   - dhcp server is up and running
   - rsyncd is up and running
-  - an image exists in /var/lib/systemimager/images/<imagename>
-  - a disk layout exists in /var/lib/systemimager/scripts/disks-layouts/<name>.xml
-  - at least si.config= is set in pxe cmdline and a /var/lib/systemimager/scripts/configs/<name>.conf exists and has $IMAGENAME set
+  - an image exists in /var/lib/systemimager/images/&lt;imagename&gt;
+  - a disk layout exists in /var/lib/systemimager/scripts/disks-layouts/&lt;name&gt;.xml
+  - at least si.config= is set in pxe cmdline and a /var/lib/systemimager/scripts/configs/&lt;name&gt;.conf exists and has $IMAGENAME set
     or si.image-name= is set in pxe cmdline
   - no firwall blocks rsync and other systemimager ports
-- boot the client using PXE (usually, if PXE boot is not default, pressing F12 at bios boot enables PXE boot)
-  in PXE menu, choose the apropriate entry you've defined. It should load systemimager imager initramfs.
-  - steps:
-    - read cmdline parameters from PXE
+- boot the client using PXE (usually, if PXE boot is not default, pressing F12 at bios boot enables PXE boot).
+  In PXE menu, choose the appropriate entry you've defined. It should load systemimager imager initramfs.
+  - steps performed by the imager:
+    - parse cmdline parameters (defined in PXE kernel cmdline)
     - runs pre-install scripts if any
-    - format disk (and mount partitions to /sysroot
+    - format disk (and mount partitions to /sysroot)
     - runs main-install if one is defined or if a scrit name matches hostname
     - download image to disk
     - install any mdraid or/and lvm configs in imaged system
@@ -77,7 +77,7 @@
 
 ## Monitoring the deployment
 - si_monitor_tk
-  Runs this command from server to see imaging progress and see remotely what the console prints on the client being imaged.
+  Runs this command from server to see imaging progress and see remotely what the console prints on the client being imaged (requires an X11 display).
 
 ## More
-- recreating a new systemimager boot initrd using si_mkbootpackage
+- recreating a new systemimager boot initrd can be done using si_mkbootpackage (can be useful when a new kernel or new firmwares are made available by bistro).

@@ -68,6 +68,7 @@
     - runs pre-install scripts if any
     - format disk (and mount partitions to /sysroot
     - runs main-install if one is defined or if a scrit name matches hostname
+    - download image to disk
     - install any mdraid or/and lvm configs in imaged system
     - installs bootloader
     - runs post-install scripts

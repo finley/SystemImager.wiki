@@ -2,15 +2,34 @@
 
 __Note: not all parameters are available depending on the way you specify them.
 si.<parameter> is used on PXE cmdline
-shell variable can be used in file specified by si.config or in local.cfg. Some of them can be updated in pre-install main-install and post-install scripts. Depending of the imaging progress, updating some variables can be a non-sense (changign DL_PROTOCOL has no meaning except in local.cfg, changing IMAGENAME in post-install ahs no meaning either for instance)
-Parameters are stored in /tmp/variables.txt and are accessible to pre-install main-install and post-install scripts suring imaging.
+shell variable can be used in file specified by si.config or in local.cfg. Some of them can be updated in pre-install main-install and post-install scripts. Depending of the imaging progress, updating some variables can be a non-sense (changing DL_PROTOCOL has no meaning except in local.cfg, changing IMAGENAME in post-install has no meaning either for instance)
+Parameters are stored in /tmp/variables.txt and are accessible to pre-install main-install and post-install scripts during imaging.
+
+## si.break (no default)
+- force a debug shell at specified breakpoint. you can have more than one si.break= parameter
+  This complement the rd.break from dracut (man dracut.cmdline for detailed list).
+  The break occurs just before specified step would start.
+  Possible values:
+  - pre-install
+  - prepare-disks
+  - main-install
+  - download-image
+  - extract-image
+  - install-overrides
+  - install-configs
+  - boot-loader
+  - post-install
+  - se-linux
+  - umount-client
+  - terminate-transfer
+  - finished
 
 ## si.debug (default: "n")
 - enable/disable debug messages.
   - Shell variable: **$DEBUG**
 
 ## si.config (no default)
-- maging config file. **overrides cmdline variables**
+- imaging config file. **overrides cmdline variables**
   - Shell variable: $SIS_CONFIG
 
 ## si.image-name (defaults to hostname)

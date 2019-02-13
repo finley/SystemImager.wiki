@@ -107,4 +107,4 @@ Parameters are stored in /tmp/variables.txt and are accessible to pre-install ma
   - shell: drop a shell after imaging
   - directboot: if imager kernel has matching modules in /sysroot/lib/modules/${uname -r}/ then it just continue boot like a normal boot without rebooting, otherwize it'll reboot.
   - shutdown or poweroff: stop the system
-  - Shell variable: $SIS_POST_ACTION
+  - Shell variable: $SI_POST_ACTION

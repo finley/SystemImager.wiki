@@ -41,7 +41,7 @@ Parameters are stored in /tmp/variables.txt and are accessible to pre-install ma
 - it defines the main install script name. Imager will look for $SCRIPTNAME, $SCRIPTNAME.sh, $SCRIPTNAME.master
   - Shell variable: $SCRIPTNAME
 
-## si.disk-layout (defaults to image-name)
+## si.disks-layout (defaults to image-name)
 - it defines how disk(s) must be initialized. Imager will look for $DISKS_LAYOUT and $DISKS_LAYOUT.xml
   - Shell variable: $DISKS_LAYOUT
 

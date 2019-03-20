@@ -6,8 +6,8 @@
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
 - systemimager packages (deb needs packaging update)
   - For rpm based distro, look for oscar-release rpm in http://svn.oscar.openclustergroup.org/repos/unstable/ and install it; it'll configure the repo for you. (This repo is subject to change in the future for a SystemImager dedicated one).
-  => example: rpm -ivh http://svn.oscar.openclustergroup.org/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20180425.el7.centos.noarch.rpm
-  - yum -y install systemimager-server dracut-systemimager systemimager-x86_64initrd_template systemimager-common systemimager-x86_64boot-standard
+  => example: rpm -ivh http://svn.oscar.openclustergroup.org/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20181206.el7.noarch.rpm
+  - yum -y install systemimager-server dracut-systemimager systemimager-initrd_template systemimager-common systemimager-x86_64boot-standard systemimager-doc systemimager-client
 
 ## Configurations
 - /etc/systemimager/systemimager.conf
@@ -67,17 +67,17 @@
     - parse cmdline parameters (defined in PXE kernel cmdline)
     - runs pre-install scripts if any
     - format disk (and mount partitions to /sysroot)
-    - runs main-install if one is defined or if a scrit name matches hostname
+    - runs main-install if one is defined or if a script name matches hostname
     - download image to disk
     - install any mdraid or/and lvm configs in imaged system
     - installs bootloader
     - runs post-install scripts
     - Unmount /sysroot and its dependancies
-    - execute post imaging action (either wait, reboot, shutdown of finish booting if modules installed on client matche imager kenrel).
+    - execute post imaging action (either wait, reboot, shutdown of finish booting if modules installed on client match imager kernel).
 
 ## Monitoring the deployment
 - si_monitor_tk
   Runs this command from server to see imaging progress and see remotely what the console prints on the client being imaged (requires an X11 display).
 
 ## More
-- recreating a new systemimager boot initrd can be done using si_mkbootpackage (can be useful when a new kernel or new firmwares are made available by bistro).
+- recreating a new systemimager boot initrd can be done using si_mkbootpackage (can be useful when a new kernel or new firmwares are made available by distro).

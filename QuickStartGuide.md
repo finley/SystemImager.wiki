@@ -23,13 +23,12 @@
   - /usr/sbin/si_mkbootserver
   - Check that you have at least a correct entry in the <tftpdir>/pxelinux.cfg/default
     => example:
-`
-    LABEL sisCO7
-        MENU DEFAULT
-        MENU LABEL ^7 - Install an OSCAR Node using CentOS7 imager
-        KERNEL CO7-kernel
-        APPEND initrd=CO7-initrd.img si.skip-local-cfg=yes si.image-server=10.0.2.2 si.monitor-server=10.0.0.2 si.monitor-console=yes si.post-action=directboot ramdisk_blocksize=1024 ramdisk_size=128000 acpi=no noapic vga=795 splash quiet rd.vconsole.keymap=fr
-`
+
+>     LABEL sisCO7
+>        MENU DEFAULT
+>        MENU LABEL ^7 - Install an OSCAR Node using CentOS7 imager
+>        KERNEL CO7-kernel
+>        APPEND initrd=CO7-initrd.img si.skip-local-cfg=yes si.image-server=10.0.2.2 si.monitor-server=10.0.0.2 si.monitor-console=yes si.post-action=directboot ramdisk_blocksize=1024 ramdisk_size=128000 acpi=no noapic vga=795 splash quiet rd.vconsole.keymap=fr
 
 - Rsync
   - si_mkrsyncd_conf (you should have /etc/systemimager/rsync_stubs/40&lt;yourimagename&gt; created, /etc/systemimager/rsyncd.conf updated and rsync daemon running the systemimager rsync configuration.)

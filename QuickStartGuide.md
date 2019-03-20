@@ -56,9 +56,16 @@
     example: /usr/share/doc/systemimager-server/local.cfg
 
 
-## Creating the image
+## Creating the image (2 methods)
 - Using golden client and si_getimage
+  On client: install systemimager-client (yum -y install systemimager-client)
+  then issue the following command:
+  `si_prepareclient --server <hostname or ip of your systemimager server>`
+  On server do:
+  `si_getimage --golden-client <you golden client> --image <image-name> --post-install=directboot`
+
 - Using mksiimage from systeminstaller-oscar package
+  mksiimage --name <name of image> --filename /usr/share/oscar/oscarsamples/pkglists/centos-7-x86_64.pkglist
 
 ## Deploying the image
 - Prerequisites:

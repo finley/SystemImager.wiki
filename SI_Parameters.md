@@ -1,5 +1,7 @@
 # SystemImager v5 pre imager parameters
 
+See manuals systemimager.cmdline(7) and dracut.cmdline(7) for detailed descriptions.
+
 __Note: not all parameters are available depending on the way you specify them.
 si.<parameter> is used on PXE cmdline.
 
@@ -11,6 +13,12 @@ Parameters are stored in /tmp/variables.txt and are accessible to pre-install ma
   This complement the rd.break from dracut (man dracut.cmdline for detailed list).
   The break occurs just before specified step would start.
   Possible values:
+  - parse-localcfg
+  - network-infos
+  - ping
+  - download-scripts
+  - monitor
+  - deploy
   - pre-install
   - prepare-disks
   - main-install

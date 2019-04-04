@@ -99,6 +99,7 @@
 
 ## Monitoring the deployment
 - si_monitor_tk
+
   Runs this command from server to see imaging progress and see remotely what the console prints on the client being imaged (requires an X11 display).
 
 ## More

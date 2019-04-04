@@ -47,9 +47,14 @@
     example: [see template](https://github.com/finley/SystemImager/blob/initrd-from-imageserver-and-dont-package-initrd/etc/autoinstallconf.template)
 
   - disks-layouts directory: /var/lib/systemimager/scripts/disks-layouts
-    it contains files with disks layout in xml format.
+    It contains files with disks layout in xml format.
     man autoinstallscript.conf for description of format.
     example ([complex one](https://github.com/finley/SystemImager/blob/master/doc/examples/autoinstallscript.conf-lvm_over_raid))
+
+  - network-configs directory: /var/lib/systemimager/scripts/network-configs
+    It contains files with client network configurations in xml format.
+    man <not yet written> for description of format.
+    example ([complex one](https://github.com/finley/SystemImager/blob/initrd-from-imageserver-and-dont-package-initrd/doc/examples/net-config.xml)
 
   - local.cfg (deprecated but still supported)
     Same as above except it is read from old hard drive or from a floppy (USB stick will be supported later).
@@ -73,6 +78,7 @@
   - rsyncd is up and running
   - an image exists in /var/lib/systemimager/images/&lt;imagename&gt;
   - a disk layout exists in /var/lib/systemimager/scripts/disks-layouts/&lt;name&gt;.xml
+  - an optional (though recommanded) network configuration exists in /var/lib/systemimager/scripts/network-configs/&lt;name&gt;.xml
   - at least si.config= is set in pxe cmdline and a /var/lib/systemimager/scripts/configs/&lt;name&gt;.conf exists and has $IMAGENAME set
     or si.image-name= is set in pxe cmdline
   - no firewall blocks rsync and other systemimager ports
@@ -85,7 +91,8 @@
     - runs main-install if one is defined or if a script name matches hostname
     - download image to disk
     - install any mdraid or/and lvm configs in imaged system
-    - installs bootloader
+    - configures the client network
+    - installs the bootloader
     - runs post-install scripts
     - Unmount /sysroot and its dependancies
     - execute post imaging action (either wait, reboot, shutdown of finish booting if modules installed on client match imager kernel).

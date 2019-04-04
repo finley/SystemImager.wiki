@@ -54,7 +54,7 @@
   - network-configs directory: /var/lib/systemimager/scripts/network-configs
     It contains files with client network configurations in xml format.
     man <not yet written> for description of format.
-    example ([complex one](https://github.com/finley/SystemImager/blob/initrd-from-imageserver-and-dont-package-initrd/doc/examples/net-config.xml)
+    example: ([complex one](https://github.com/finley/SystemImager/blob/initrd-from-imageserver-and-dont-package-initrd/doc/examples/net-config.xml))
 
   - local.cfg (deprecated but still supported)
     Same as above except it is read from old hard drive or from a floppy (USB stick will be supported later).
@@ -78,7 +78,10 @@
   - rsyncd is up and running
   - an image exists in /var/lib/systemimager/images/&lt;imagename&gt;
   - a disk layout exists in /var/lib/systemimager/scripts/disks-layouts/&lt;name&gt;.xml
+    You can validate it using the following command: si_lint --disks-layout=&lt;name&gt;.xml
   - an optional (though recommanded) network configuration exists in /var/lib/systemimager/scripts/network-configs/&lt;name&gt;.xml
+    You can validate it using the following command: si_lint --network-config=&lt;name&gt;.xml
+    (Note: the file format is not final yet eventhough it's already near final v1)
   - at least si.config= is set in pxe cmdline and a /var/lib/systemimager/scripts/configs/&lt;name&gt;.conf exists and has $IMAGENAME set
     or si.image-name= is set in pxe cmdline
   - no firewall blocks rsync and other systemimager ports

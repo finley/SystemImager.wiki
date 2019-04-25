@@ -21,7 +21,7 @@
 
 - PXE
   - /usr/sbin/si_mkbootserver
-  - Check that you have at least a correct entry in the <tftpdir>/pxelinux.cfg/default
+  - Check that you have at least a correct entry in the &lt;tftpdir&gt;/pxelinux.cfg/default
     => example:
 
 >     LABEL sisCO7
@@ -34,7 +34,7 @@
   - si_mkrsyncd_conf (you should have /etc/systemimager/rsync_stubs/40&lt;yourimagename&gt; created, /etc/systemimager/rsyncd.conf updated and rsync daemon running the systemimager rsync configuration.)
 
 - Systemimager parameters:
-  => Systemimager supports multiple ways to specify parameters.
+  => SystemImager supports multiple ways to specify parameters.
   - DHCP options
     traditional way, but it only supports few parameters: image-server, log-server-port, ssh-download-url, flamethrower-directory-port-base and tmpfs-staging
   - PXE cmdline
@@ -47,14 +47,18 @@
     example: [see template](https://github.com/finley/SystemImager/blob/initrd-from-imageserver-and-dont-package-initrd/etc/autoinstallconf.template)
 
   - disks-layouts directory: /var/lib/systemimager/scripts/disks-layouts
-    It contains files with disks layout in xml format.
+    It contains files with disks layout and bootloader infos in xml format.
     man autoinstallscript.conf for description of format.
     example ([complex one](https://github.com/finley/SystemImager/blob/master/doc/examples/autoinstallscript.conf-lvm_over_raid))
+    To verify file concistency:
+    si_lint --disks-layout=&lt;you disk layout file.xml&gt;
 
   - network-configs directory: /var/lib/systemimager/scripts/network-configs
     It contains files with client network configurations in xml format.
-    man <not yet written> for description of format.
+    man &lt;not yet written&gt; for description of format.
     example: ([complex one](https://github.com/finley/SystemImager/blob/initrd-from-imageserver-and-dont-package-initrd/doc/examples/net-config.xml))
+    To verify file concistency:
+    si_lint --network-config=&lt;you network config file.xml&gt;
 
   - local.cfg (deprecated but still supported)
     Same as above except it is read from old hard drive or from a floppy (USB stick will be supported later).
@@ -66,7 +70,7 @@
   On client: install systemimager-client (yum -y install systemimager-client)
   then issue the following command:
   `si_prepareclient --server <hostname or ip of your systemimager server>`
-  On server do:
+  Then, on server do:
   `si_getimage --golden-client <you golden client> --image <image-name> --post-install=directboot`
 
 - Using mksiimage from systeminstaller-oscar package

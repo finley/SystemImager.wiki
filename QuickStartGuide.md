@@ -2,11 +2,17 @@
 
 ## Requirements
 - An installed and supported distro (CentOS-6, CentOS-7, Fedora-27, Fedora-28, SuSE-42)
+- EPEL repo for rhel-6 and rhel-7
+  - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
+  - EPEL-rhel7: rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm
+  - Fedora: nothing needed
+  - SuSE-42: nothing needed so far
+  - debian: package not yet complete. (package not working)
 - all packages needed for booting a network client:
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
-- systemimager packages (deb needs packaging update)
-  - For rpm based distro, look for oscar-release rpm in http://svn.oscar.openclustergroup.org/repos/unstable/ and install it; it'll configure the repo for you. (This repo is subject to change in the future for a SystemImager dedicated one).
-  => example: rpm -ivh http://svn.oscar.openclustergroup.org/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20181206.el7.noarch.rpm
+- systemimager packages (deb needs packaging update, though you can build and install from sources once you've installed all deps (at least dracut and dracut-network)
+  - For rpm based distro, look for oscar-release rpm in http://www.usablesecurity.net/OSCAR/repos/unstable/ and install it; it'll configure the repo for you. (This repo is subject to change in the future for a SystemImager dedicated one).
+  => example: rpm -ivh http://www.usablesecurity.net/OSCAR/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20190513.el7.noarch.rpm
   - yum -y install systemimager-server dracut-systemimager systemimager-initrd_template systemimager-common systemimager-x86_64boot-standard systemimager-doc systemimager-client
 
 ## Configurations
@@ -28,7 +34,7 @@
 >        MENU DEFAULT
 >        MENU LABEL ^7 - Install an OSCAR Node using CentOS7 imager
 >        KERNEL CO7-kernel
->        APPEND initrd=CO7-initrd.img si.skip-local-cfg=yes si.image-server=10.0.2.2 si.monitor-server=10.0.0.2 si.monitor-console=yes si.post-action=directboot ramdisk_blocksize=1024 ramdisk_size=128000 acpi=no noapic vga=795 splash quiet rd.vconsole.keymap=fr
+>        APPEND initrd=CO7-initrd.img si.skip-local-cfg=yes si.image-server=10.0.2.2 si.monitor-server=10.0.0.2 si.monitor-console=yes si.config=mynode.conf si.post-action=directboot acpi=no noapic vga=795 splash quiet rd.vconsole.keymap=fr
 
 - Rsync
   - si_mkrsyncd_conf (you should have /etc/systemimager/rsync_stubs/40&lt;yourimagename&gt; created, /etc/systemimager/rsyncd.conf updated and rsync daemon running the systemimager rsync configuration.)

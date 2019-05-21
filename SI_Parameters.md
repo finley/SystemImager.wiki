@@ -52,10 +52,12 @@ Parameters are stored in /tmp/variables.txt and are accessible to pre-install ma
 ## si.disks-layout (defaults to image-name)
 - it defines how disk(s) must be initialized. Imager will look for $DISKS_LAYOUT and $DISKS_LAYOUT.xml
   - Shell variable: $DISKS_LAYOUT
+  - man systemimager.disks-lauyout(7) for xml file format description.
 
 ## si.network-config (defaults to image-name)
 - it defines the network interface(s) configuration (including aliases, bonding, ...). Imager will look for $NETWORK_CONFIG and $NETWORK_CONFIG.xml
   - Shell variable: $NETWORK_CONFIG
+  - man systemimager.network-config(7) for xml file format description.
 
 ## si.dl-protocol (defaults to rsync)
 - it defines the download protocol to use when imaging. imager tries do guess it and defaults to rsync

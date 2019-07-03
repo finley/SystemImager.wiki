@@ -120,5 +120,66 @@
 
   Runs this command from server to see imaging progress and see remotely what the console prints on the client being imaged (requires an X11 display).
 
+## Migrating from previous systemimager versions (versions below 4.9)
+- Changes:
+  - Main install script is optional as now the imager is smart enough to initialize drives, lay down the image and configure network and bootloader.
+  - Disks layout and network configuration are now xml configuration files and they can be updated without the need to regenerate anything.
+  - The imager is build with distro vendor binaries and is based on dracut with a dedicated module. Thus, if a hardware is supported by distro vendor, it's sure that systemimager will support it. This means that "UseYourOwnKernel" while still supported is almost useless.
+  - The imager has now a GUI (based on plymouth script module) and is enabled with "splash" cmdline argument.
+  - The imager now support more way to fine tune its behavior with config file and many cmdline parameters.
+  - The imager now uses download protocoles modules. (rught now, only rsync is working fine; more to come like nfs, torrent, docker?, ...)
+  - The imager now supports EFI bootloaders and GPT partitions.
+
+- Migration steps (assuming /var/lib/systemimager /tftpboot/pxelinux.cfg are the old tree you had)
+  Let's assume you have an image called my_image.
+  1/ Migrate autoinstallscript.conf:
+     cp /var/lib/systemimager/images/my_image/etc/systemimager/autoinstallscripot.conf /var/lib/systemimager/scripts/disks-layouts/my_image.conf
+  2/ Update scripts directory structure on the image server:
+     - Remove or backup main installscript my_image.master from /var/lib/systemimager/scripts/
+     - Move /var/lib/systemimager/pre-install/* to /var/lib/systemimager/scripts/pre-install/ and remove old directory
+     - Move /var/lib/systemimager/post-install/* to /var/lib/systemimager/scripts/post-install/ and remove old directory
+     - move all flinks and master scripts in /var/lib/systemimager/scripts/ to a backup place.
+     - if you had specific stuffs in your main install script (master script), then
+       si_mkautoinstallscript --image my_image
+       edit /var/lib/systemimager/scripts/main-install/my_image.master and add your specific stuffs.
+  3/ edit /var/lib/systemimager/scripts/disks-layouts/my_image.conf
+     - add a bootloader section (man systemimager.disks-layout)
+     - check that the file is valid:
+       si_lint --disks-layout=my_image.xml
+     => Warning: be careful with units. KiB is power of 2 while kB is power of ten. si_lint will be strict with units using /usr/lib/dracut/modules.d/51systemimager/disks-layout.xsd to validate them. (note that KiB has a capital K while kB is a small k letter in power of ten units). See https://en.wikipedia.org/wiki/Binary_prefix for more information.
+  4/ optionally create a network configuration for this image:
+     - create /var/lib/systemimager/scripts/network-configs/my_image.xml (man systemimager.network-config)
+       example net-config.xml is available in /usr/share/doc/systemimager-doc*/examples/
+  5/ optionally (recommanded) create an imager configuration file:
+     - cp /etc/systemimager/autoinstallconf.template /var/lib/systemimager/scripts/configs/my_image.conf
+     - edit this file and set/uncomment relevant variables (bash syntax). This is a good place to set IMAGENAME ,  DISKS_LAYOUT , NETWORK_CONFIG and maybe other.
+  6/ edit /tftpboot/pxelinux.cfg/default to fix your PXE entry.
+     I recommend using si.* cmdline parameters to old DHCP options method that is still supported.
+     As the kernel cmdline is limited in size (256 Chars on old distros), the best way to configure the imager is to use si.config=my_image.conf and set other parameters (imagename, disks layout, download protocol, ...) in the configuration file created at step 5.
+     A typical entry could look like:
+>     LABEL my_image
+>        MENU DEFAULT
+>        MENU LABEL ^I - Install my_image using CentOS7 imager
+>        KERNEL CO7-kernel
+>        APPEND initrd=CO7-initrd.img si.skip-local-cfg=yes si.image-server=10.0.2.2 si.config=my_image.conf acpi=no noapic vga=791 splash quiet
+     => All other parameters like IMAGENAME, MONITOR_SERVER, MONITOR_PORT, MONITOR_CONSOLE, DISKS_LAYOUT, NETWORK_CONFIG, ... are set up in /var/lib/systemimager/configs/my_image.conf created at step 5
+     => Keep in mind that mandatory stuffs are:
+        - si.image-server. If not specified, it'll default to DHCP server, but this is not recommanded.
+        - si.image-name. Imager tries to guess it but it's recommended to specify it. Recommended place to specify it in order: imager configuration file then cmdline.
+        - si.disks-layout. Imager can guess it. The file it points to is mandatory as the imager can't figure out how to initialize the disk(s) without it. Recommended place to specify it in order: imager configuration file then cmdline.
+  7/ Review /var/lib/systemimager/scripts/pre-install and /var/lib/systemimager/scripts/post-install
+     - Remove all scripts trying to play with kernel modules except if you know what you're doing
+     - Remove all scripts playing with udev except if you know what you're doing.
+     - Remove all scripts trying to install a bootloader (except if you're installing an unsupported bootloader)
+     - Remove all scripts trying to configure network except for unsupported features (bridges, systemd-networkd hardcoded stuffs, DSL cnx, WiFi, ...)
+     - Remove all scripts trying to install systemimager-rebooted-script or equivalent
+     - Remove all scripts trying to play with LVM or RAID except if you know what you're doing.
+
+Note: With this new dracut based imager, the philosophy has greatly changed.
+- pre-install is now almost useless and only needed if you need to do preinstall very specific stuffs like whipe a disk with dd, load a kernel module that has no udev rule, ...
+- master script (main-install) is also most useless except if you want to do specifi stuffs before image is laid down to filesystem. For example you may want to mount a NFS home dir or ???.
+  When master script is ran, the disks is initialized (partitions exists, filesystems are created, lvm are created and raid is created and all of them are mounted to /sysroot if a &lt;fsinfo&gt; entry exists in disks-layout file.
+- post-install scripts are still useful, but far less than in the past. All network configuration, rebooted-script service installation, infiniband configuration and such are already done by imager. Typically, here, you'll find configuration scripts for NIS, LDAP, sssd, drdb, multipathd, firewall, ...
+
 ## More
 - recreating a new systemimager boot initrd can be done using si_mkbootpackage (can be useful when a new kernel or new firmwares are made available by distro).

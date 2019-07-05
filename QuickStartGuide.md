@@ -168,19 +168,21 @@
 >        MENU LABEL ^I - Install my_image using CentOS7 imager
 >        KERNEL CO7-kernel
 >        APPEND initrd=CO7-initrd.img si.skip-local-cfg=yes si.image-server=10.0.2.2 si.config=my_image.conf acpi=no noapic vga=791 splash quiet
-     => All other parameters like IMAGENAME, MONITOR_SERVER, MONITOR_PORT, MONITOR_CONSOLE, DISKS_LAYOUT, NETWORK_CONFIG, ... are set up in /var/lib/systemimager/configs/my_image.conf created at step 5
-     => Keep in mind that mandatory stuffs are:
-        - si.image-server. If not specified, it'll default to DHCP server, but this is not recommanded.
-        - si.image-name. Imager tries to guess it but it's recommended to specify it. Recommended place to specify it in order: imager configuration file then cmdline.
-        - si.disks-layout. Imager can guess it. The file it points to is mandatory as the imager can't figure out how to initialize the disk(s) without it. Recommended place to specify it in order: imager configuration file then cmdline.
+
+     -> All other parameters like IMAGENAME, MONITOR_SERVER, MONITOR_PORT, MONITOR_CONSOLE, DISKS_LAYOUT, NETWORK_CONFIG, ... are set up in /var/lib/systemimager/configs/my_image.conf created at step 5
+
+     -> Keep in mind that mandatory stuffs are:
+- si.image-server. If not specified, it'll default to DHCP server, but this is not recommanded.
+- si.image-name. Imager tries to guess it but it's recommended to specify it. Recommended place to specify it in order: imager configuration file then cmdline.
+- si.disks-layout. Imager can guess it. The file it points to is mandatory as the imager can't figure out how to initialize the disk(s) without it. Recommended place to specify it in order: imager configuration file then cmdline.
 
   7/ Review /var/lib/systemimager/scripts/pre-install and /var/lib/systemimager/scripts/post-install
-     - Remove all scripts trying to play with kernel modules except if you know what you're doing
-     - Remove all scripts playing with udev except if you know what you're doing.
-     - Remove all scripts trying to install a bootloader (except if you're installing an unsupported bootloader)
-     - Remove all scripts trying to configure network except for unsupported features (bridges, systemd-networkd hardcoded stuffs, DSL cnx, WiFi, ...)
-     - Remove all scripts trying to install systemimager-rebooted-script or equivalent
-     - Remove all scripts trying to play with LVM or RAID except if you know what you're doing.
+- Remove all scripts trying to play with kernel modules except if you know what you're doing
+- Remove all scripts playing with udev except if you know what you're doing.
+- Remove all scripts trying to install a bootloader (except if you're installing an unsupported bootloader)
+- Remove all scripts trying to configure network except for unsupported features (bridges, systemd-networkd hardcoded stuffs, DSL cnx, WiFi, ...)
+- Remove all scripts trying to install systemimager-rebooted-script or equivalent
+- Remove all scripts trying to play with LVM or RAID except if you know what you're doing.
 
 Note: With this new dracut based imager, the philosophy has greatly changed.
 - pre-install is now almost useless and only needed if you need to do preinstall very specific stuffs like whipe a disk with dd, load a kernel module that has no udev rule, ...

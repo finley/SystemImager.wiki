@@ -133,56 +133,51 @@
 - Migration steps (assuming /var/lib/systemimager /tftpboot/pxelinux.cfg are the old tree you had)
   Let's assume you have an image called my_image.
 
-  1/ Migrate autoinstallscript.conf:
-     `cp /var/lib/systemimager/images/my_image/etc/systemimager/autoinstallscript.conf /var/lib/systemimager/scripts/disks-layouts/my_image.conf`
+### 1/ Migrate autoinstallscript.conf:
+- cp /var/lib/systemimager/images/my_image/etc/systemimager/autoinstallscript.conf /var/lib/systemimager/scripts/disks-layouts/my_image.conf
 
-  2/ Update scripts directory structure on the image server:
-     - Remove or backup main installscript my_image.master from /var/lib/systemimager/scripts/
-     - Move /var/lib/systemimager/pre-install/* to /var/lib/systemimager/scripts/pre-install/ and remove old directory
-     - Move /var/lib/systemimager/post-install/* to /var/lib/systemimager/scripts/post-install/ and remove old directory
-     - move all links and master scripts in /var/lib/systemimager/scripts/ to a backup place.
-     - if you had specific stuffs in your main install script (master script), then run
-       `si_mkautoinstallscript --image my_image`
-       then edit /var/lib/systemimager/scripts/main-install/my_image.master and add your specific stuffs.
+### 2/ Update scripts directory structure on the image server:
+- Remove or backup main installscript my_image.master from /var/lib/systemimager/scripts/
+- Move /var/lib/systemimager/pre-install/* to /var/lib/systemimager/scripts/pre-install/ and remove old directory
+- Move /var/lib/systemimager/post-install/* to /var/lib/systemimager/scripts/post-install/ and remove old directory
+- Move all links and master scripts in /var/lib/systemimager/scripts/ to a backup place.
+- if you had specific stuffs in your main install script (master script), then run
+  `si_mkautoinstallscript --image my_image`
+  then edit /var/lib/systemimager/scripts/main-install/my_image.master and add your specific stuffs.
 
-  3/ edit /var/lib/systemimager/scripts/disks-layouts/my_image.conf
-     - add a bootloader section (man systemimager.disks-layout)
-     - check that the file is valid:
+### 3/ edit /var/lib/systemimager/scripts/disks-layouts/my_image.conf
+- Add a bootloader section (man systemimager.disks-layout)
+- Check that the file is valid:
        si_lint --disks-layout=my_image.xml
-     => Warning: be careful with units. KiB is power of 2 while kB is power of ten. si_lint will be strict with units using /usr/lib/dracut/modules.d/51systemimager/disks-layout.xsd to validate them. (note that KiB has a capital K while kB is a small k letter in power of ten units). See https://en.wikipedia.org/wiki/Binary_prefix for more information.
+  Warning: be careful with units. KiB is power of 2 while kB is power of ten. si_lint will be strict with units using /usr/lib/dracut/modules.d/51systemimager/disks-layout.xsd to validate them. (note that KiB has a capital K while kB is a small k letter in power of ten units). See https://en.wikipedia.org/wiki/Binary_prefix for more information.
 
-  4/ optionally create a network configuration for this image:
-     - create /var/lib/systemimager/scripts/network-configs/my_image.xml (man systemimager.network-config)
+### 4/ optionally create a network configuration for this image:
+- create /var/lib/systemimager/scripts/network-configs/my_image.xml (man systemimager.network-config)
        example net-config.xml is available in /usr/share/doc/systemimager-doc*/examples/
 
-  5/ optionally (recommanded) create an imager configuration file:
-     - cp /etc/systemimager/autoinstallconf.template /var/lib/systemimager/scripts/configs/my_image.conf
-     - edit this file and set/uncomment relevant variables (bash syntax). This is a good place to set IMAGENAME ,  DISKS_LAYOUT , NETWORK_CONFIG and maybe other.
+### 5/ optionally (recommanded) create an imager configuration file:
+- cp /etc/systemimager/autoinstallconf.template /var/lib/systemimager/scripts/configs/my_image.conf
+- Edit this file and set/uncomment relevant variables (bash syntax). This is a good place to set IMAGENAME ,  DISKS_LAYOUT , NETWORK_CONFIG and maybe other.
 
-  6/ edit /tftpboot/pxelinux.cfg/default to fix your PXE entry.
-     I recommend using si.* cmdline parameters to old DHCP options method that is still supported.
-     As the kernel cmdline is limited in size (256 Chars on old distros), the best way to configure the imager is to use si.config=my_image.conf and set other parameters (imagename, disks layout, download protocol, ...) in the configuration file created at step 5.
-     A typical entry could look like:
+### 6/ edit /tftpboot/pxelinux.cfg/default to fix your PXE entry.
+- I recommend using si.* cmdline parameters to old DHCP options method that is still supported.
+- As the kernel cmdline is limited in size (256 Chars on old distros), the best way to configure the imager is to use si.config=my_image.conf and set other parameters (imagename, disks layout, download protocol, ...) in the configuration file created at step 5.
+- A typical entry could look like:
 >     LABEL my_image
 >        MENU DEFAULT
 >        MENU LABEL ^I - Install my_image using CentOS7 imager
 >        KERNEL CO7-kernel
 >        APPEND initrd=CO7-initrd.img si.skip-local-cfg=yes si.image-server=10.0.2.2 si.config=my_image.conf acpi=no noapic vga=791 splash quiet
 
-All other parameters like IMAGENAME, MONITOR_SERVER, MONITOR_PORT, MONITOR_CONSOLE, DISKS_LAYOUT, NETWORK_CONFIG, ... are set up in /var/lib/systemimager/configs/my_image.conf created at step 5
+- All other parameters like IMAGENAME, MONITOR_SERVER, MONITOR_PORT, MONITOR_CONSOLE, DISKS_LAYOUT, NETWORK_CONFIG, ... are set up in /var/lib/systemimager/configs/my_image.conf created at step 5
 
-Keep in mind that mandatory stuffs are:
--> si.image-server:
-->   If not specified, it'll default to DHCP server, but this is not recommanded.
--> si.image-name:
-->   Imager tries to guess it but it's recommended to specify it.
-->   Recommended place to specify it in order: imager configuration file then cmdline.
--> si.disks-layout:
-->   Imager can guess it. The file it points to is mandatory as the imager can't
-->   figure out how to initialize the disk(s) without it. Recommended place to specify it
-->   in order: imager configuration file then cmdline.
+### Keep in mind that mandatory stuffs are:
+- si.image-server: If not specified, it'll default to DHCP server, but this is not recommanded.
+- si.image-name: Imager tries to guess it but it's recommended to specify it. Recommended place to specify it in order: imager configuration file then cmdline.
+- si.disks-layout: Imager can guess it. The file it points to is mandatory as the imager can't figure out how to initialize the disk(s) without it. Recommended place to specify it in order: imager configuration file then cmdline.
 
-  7/ Review /var/lib/systemimager/scripts/pre-install and /var/lib/systemimager/scripts/post-install
+
+### 7/ Review /var/lib/systemimager/scripts/pre-install and /var/lib/systemimager/scripts/post-install
 - Remove all scripts trying to play with kernel modules except if you know what you're doing
 - Remove all scripts playing with udev except if you know what you're doing.
 - Remove all scripts trying to install a bootloader (except if you're installing an unsupported bootloader)
@@ -190,7 +185,7 @@ Keep in mind that mandatory stuffs are:
 - Remove all scripts trying to install systemimager-rebooted-script or equivalent
 - Remove all scripts trying to play with LVM or RAID except if you know what you're doing.
 
-Note: With this new dracut based imager, the philosophy has greatly changed.
+### Note: With this new dracut based imager, the philosophy has greatly changed.
 - pre-install is now almost useless and only needed if you need to do preinstall very specific stuffs like whipe a disk with dd, load a kernel module that has no udev rule, ...
 - master script (main-install) is also most useless except if you want to do specifi stuffs before image is laid down to filesystem. For example you may want to mount a NFS home dir or ???.
   When master script is ran, the disks is initialized (partitions exists, filesystems are created, lvm are created and raid is created and all of them are mounted to /sysroot if a &lt;fsinfo&gt; entry exists in disks-layout file.

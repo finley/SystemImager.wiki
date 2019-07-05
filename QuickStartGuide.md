@@ -134,16 +134,16 @@
   Let's assume you have an image called my_image.
 
   1/ Migrate autoinstallscript.conf:
-     cp /var/lib/systemimager/images/my_image/etc/systemimager/autoinstallscripot.conf /var/lib/systemimager/scripts/disks-layouts/my_image.conf
+     `cp /var/lib/systemimager/images/my_image/etc/systemimager/autoinstallscript.conf /var/lib/systemimager/scripts/disks-layouts/my_image.conf`
 
   2/ Update scripts directory structure on the image server:
      - Remove or backup main installscript my_image.master from /var/lib/systemimager/scripts/
      - Move /var/lib/systemimager/pre-install/* to /var/lib/systemimager/scripts/pre-install/ and remove old directory
      - Move /var/lib/systemimager/post-install/* to /var/lib/systemimager/scripts/post-install/ and remove old directory
-     - move all flinks and master scripts in /var/lib/systemimager/scripts/ to a backup place.
-     - if you had specific stuffs in your main install script (master script), then
-       si_mkautoinstallscript --image my_image
-       edit /var/lib/systemimager/scripts/main-install/my_image.master and add your specific stuffs.
+     - move all links and master scripts in /var/lib/systemimager/scripts/ to a backup place.
+     - if you had specific stuffs in your main install script (master script), then run
+       `si_mkautoinstallscript --image my_image`
+       then edit /var/lib/systemimager/scripts/main-install/my_image.master and add your specific stuffs.
 
   3/ edit /var/lib/systemimager/scripts/disks-layouts/my_image.conf
      - add a bootloader section (man systemimager.disks-layout)

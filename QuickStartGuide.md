@@ -132,8 +132,10 @@
 
 - Migration steps (assuming /var/lib/systemimager /tftpboot/pxelinux.cfg are the old tree you had)
   Let's assume you have an image called my_image.
+
   1/ Migrate autoinstallscript.conf:
      cp /var/lib/systemimager/images/my_image/etc/systemimager/autoinstallscripot.conf /var/lib/systemimager/scripts/disks-layouts/my_image.conf
+
   2/ Update scripts directory structure on the image server:
      - Remove or backup main installscript my_image.master from /var/lib/systemimager/scripts/
      - Move /var/lib/systemimager/pre-install/* to /var/lib/systemimager/scripts/pre-install/ and remove old directory
@@ -142,17 +144,21 @@
      - if you had specific stuffs in your main install script (master script), then
        si_mkautoinstallscript --image my_image
        edit /var/lib/systemimager/scripts/main-install/my_image.master and add your specific stuffs.
+
   3/ edit /var/lib/systemimager/scripts/disks-layouts/my_image.conf
      - add a bootloader section (man systemimager.disks-layout)
      - check that the file is valid:
        si_lint --disks-layout=my_image.xml
      => Warning: be careful with units. KiB is power of 2 while kB is power of ten. si_lint will be strict with units using /usr/lib/dracut/modules.d/51systemimager/disks-layout.xsd to validate them. (note that KiB has a capital K while kB is a small k letter in power of ten units). See https://en.wikipedia.org/wiki/Binary_prefix for more information.
+
   4/ optionally create a network configuration for this image:
      - create /var/lib/systemimager/scripts/network-configs/my_image.xml (man systemimager.network-config)
        example net-config.xml is available in /usr/share/doc/systemimager-doc*/examples/
+
   5/ optionally (recommanded) create an imager configuration file:
      - cp /etc/systemimager/autoinstallconf.template /var/lib/systemimager/scripts/configs/my_image.conf
      - edit this file and set/uncomment relevant variables (bash syntax). This is a good place to set IMAGENAME ,  DISKS_LAYOUT , NETWORK_CONFIG and maybe other.
+
   6/ edit /tftpboot/pxelinux.cfg/default to fix your PXE entry.
      I recommend using si.* cmdline parameters to old DHCP options method that is still supported.
      As the kernel cmdline is limited in size (256 Chars on old distros), the best way to configure the imager is to use si.config=my_image.conf and set other parameters (imagename, disks layout, download protocol, ...) in the configuration file created at step 5.
@@ -167,6 +173,7 @@
         - si.image-server. If not specified, it'll default to DHCP server, but this is not recommanded.
         - si.image-name. Imager tries to guess it but it's recommended to specify it. Recommended place to specify it in order: imager configuration file then cmdline.
         - si.disks-layout. Imager can guess it. The file it points to is mandatory as the imager can't figure out how to initialize the disk(s) without it. Recommended place to specify it in order: imager configuration file then cmdline.
+
   7/ Review /var/lib/systemimager/scripts/pre-install and /var/lib/systemimager/scripts/post-install
      - Remove all scripts trying to play with kernel modules except if you know what you're doing
      - Remove all scripts playing with udev except if you know what you're doing.

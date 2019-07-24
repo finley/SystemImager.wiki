@@ -10,25 +10,31 @@ Choose the appropriate chunk below, then scrape and paste the entire chunk at on
 
 #### Ubuntu and Debian 
 <pre>
-# choose either the stable or testing repo
 REPO=stable
 REPOFILE=systemimager.org-$REPO.list
-URL=http://download.systemimager.org/sources.list.d/$REPOFILE
-sudo wget $URL -O /etc/apt/sources.list.d/$REPOFILE
+TARGET=/etc/apt/sources.list.d/$REPOFILE
+
+echo "deb https://dl.bintray.com/systemimager/debian stable main"       >  $TARGET
+echo "# deb-src https://dl.bintray.com/systemimager/debian stable main" >> $TARGET
+
 wget http://download.systemimager.org/pub/brian@thefinleys.com.gpg.key -O - | sudo apt-key add -
 </pre>
 
 #### Red Hat, CentOS, and friends 
 <pre>
-# choose either the stable or testing repo
 REPO=stable
 REPOFILE=systemimager.org-${REPO}.repo
-RELEASE=$(uname -r | sed -r -e 's/.*((el|fc)[0-9]+).*/\1/')
-URL=http://download.systemimager.org/pub/yum.repos.d/$REPOFILE.$RELEASE
-cd /etc/yum.repos.d/
-curl --url $URL --output $REPOFILE
-rpm --import http://download.systemimager.org/pub/brian@thefinleys.com.gpg.key 
+OS_RELEASE=$(rpm -q rpm | sed -r -e 's/.*((el|fc)[0-9]+).*/\1/')
+TARGET=/etc/yum.repos.d/$REPOFILE
+
+echo "[systemimager-${REPO}]"       >  $TARGET
+echo "name=SystemImager (${REPO})"  >> $TARGET
+echo "baseurl=https://dl.bintray.com/systemimager/rpms/${OS_RELEASE}/\$basearch/" >> $TARGET
+echo "gpgcheck=0"                   >> $TARGET
+echo "enabled=1"                    >> $TARGET
+
+rpm --import http://download.systemimager.org/pub/brian@thefinleys.com.gpg.key
 </pre>    
    
 ### Browse the Repo ###
-http://download.systemimager.org/pub/
+https://bintray.com/systemimager

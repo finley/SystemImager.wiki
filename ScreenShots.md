@@ -32,4 +32,7 @@
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/sis_success_plymouth.png|Success]]
 
 * Successfull deployment (TXT)
-[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/sis_success_text.png|Sucess]]
+[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/sis_success_text.png|Success]]
+
+* Successfull deployment (WebGUI)
+[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_webgui_client_console.png|Success]]

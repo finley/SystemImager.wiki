@@ -16,19 +16,27 @@
   - yum -y install systemimager-server dracut-systemimager systemimager-initrd_template systemimager-common systemimager-x86_64boot-standard systemimager-doc systemimager-client
 
 ## Configurations
-- /etc/systemimager/systemimager.conf
-  => Check if all default values suit your needs and filesystem hierarchy is correct.
+- /etc/httpd/conf.d/systemimager.conf
+  - Check access (add "Require ip <your_admin_computer_ip>" if needed)
+  - make sure httpd is enabled and running (systemctl enable http; systemctl start http)
+  - Make sure /etc/systemimager/systemimager.json is owned by http (apache).
+  - try to access http://<your server or localhost>/systemimager/edit_config.php
+     Edit preferences and save (defaults should be ok).
+[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]
+
+- /etc/systemimager/systemimager.conf (soon deprecated by above WebGUI)
+  - Check if all default values suit your needs and filesystem hierarchy is correct.
 
 - DHCP
   - /usr/sbin/si_mkdhcpserver
-    => This will produce a /etc/dhcp/dhcpd.conf file. Check it and tweak it for your needs, then restart the dhcpd service
+    - This will produce a /etc/dhcp/dhcpd.conf file. Check it and tweak it for your needs, then restart the dhcpd service
     on systemd: systemctl restart dhcpd.service
     on init.d: service dhcpd restart
 
 - PXE
   - /usr/sbin/si_mkbootserver
   - Check that you have at least a correct entry in the &lt;tftpdir&gt;/pxelinux.cfg/default
-    => example:
+    - example:
 
 >     LABEL sisCO7
 >        MENU DEFAULT
@@ -116,7 +124,15 @@
     - execute post imaging action (either wait, reboot, shutdown of finish booting if modules installed on client match imager kernel).
 
 ## Monitoring the deployment
-- si_monitor_tk
+- si_monitor_tk is deprecated. Use the web GUI:
+
+  => The clients list is accessible with a web browser pointing http://<your server or localhost>/systemimager/edit_config.php
+  [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Clients_List.png|Clients List]]
+
+  => Clicking an a client hostname will show the live console:
+  [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Client_Console.png|Offline console]]
+
+
 
   Runs this command from server to see imaging progress and see remotely what the console prints on the client being imaged (requires an X11 display).
 

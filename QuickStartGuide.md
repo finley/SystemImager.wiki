@@ -20,7 +20,7 @@
   - Check access (add "Require ip <your_admin_computer_ip>" if needed)
   - make sure httpd is enabled and running (systemctl enable http; systemctl start http)
   - Make sure /etc/systemimager/systemimager.json is owned by http (apache).
-  - try to access http://<your server or localhost>/systemimager/edit_config.php
+  - try to access http://&lt;your server or localhost&gt;/systemimager/edit_config.php
      Edit preferences and save (defaults should be ok).
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]
 
@@ -126,7 +126,7 @@
 ## Monitoring the deployment
 - si_monitor_tk is deprecated. Use the web GUI:
 
-  => The clients list is accessible with a web browser pointing http://<your server or localhost>/systemimager/edit_config.php
+  => The clients list is accessible with a web browser pointing http://&lt;your server or localhost&gt;/systemimager/edit_config.php
   [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Clients_List.png|Clients List]]
 
   => Clicking an a client hostname will show the live console:

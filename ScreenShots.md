@@ -36,3 +36,13 @@
 
 * Successfull deployment (WebGUI)
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_webgui_client_console.png|Success]]
+
+* SystemImager Preferences Editor (WebGUI)
+[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]
+
+* SystemImager Clients List (WebGUI)
+[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Clients_List.png|Clients List]]
+
+* SystemImager Offline Console (WebGUI)
+[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Client_Console.png|Offline console]]
+

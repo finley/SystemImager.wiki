@@ -20,15 +20,16 @@
   - Check access (add "Require ip &lt;your_admin_computer_ip&gt;" if needed)
   - make sure httpd is enabled and running (systemctl enable http; systemctl start http)
   - Make sure /etc/systemimager/systemimager.json is owned by http (apache).
-  - try to access http://&lt;your server or localhost&gt;/systemimager/edit_config.php
-     Edit preferences and save (defaults should be ok).
+  - try to access http://&lt;your server or localhost&gt;/
+  - Click on "SystemImager Configuration" gears icon.
+     Edit preferences and save (green checkmark) (defaults (plain green button) is also ok).
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]
 
-- /etc/systemimager/systemimager.conf (soon deprecated by above WebGUI)
+- /etc/systemimager/systemimager.conf (deprecated by above WebGUI except on golden client)
   - Check if all default values suit your needs and filesystem hierarchy is correct.
 
 - DHCP
-  - /usr/sbin/si_mkdhcpserver
+  - /usr/sbin/si_mkdhcpserver (soon deprecated by WebGUI)
     - This will produce a /etc/dhcp/dhcpd.conf file. Check it and tweak it for your needs, then restart the dhcpd service
     on systemd: systemctl restart dhcpd.service
     on init.d: service dhcpd restart

@@ -1,4 +1,4 @@
-# Developing SystemImager
+# Developing SystemImager ®
 
 ## Design Goals
 

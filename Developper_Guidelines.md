@@ -24,24 +24,34 @@ independent of any packaging system.  The specific requirements follow:
 * SystemImager should be able to store multiple images for different
   types of systems and for revision control.
 * A mechanism should be available to let unattended install clients
-          know which image to install.
+  know which image to install.
 * SystemImager should have a command line interface that can easily be
-          wrapped with a GUI.
+  wrapped with a GUI.
 
 ## Development of SystemImager Architecture
 
 Minimal system requirements were a top priority for SystemImager, which
-      began as a series of utilities written as shell scripts.  However, shell
-      scripts were inadequate as SystemImager matured and its utilities became
-      more complex.  Perl, part of most Linux installs and possessing minimal system
-      requirements, then replaced shell scripts.  Using Perl, developers have
-      been able to generate cleaner, more advanced code.
+began as a series of utilities written as shell scripts.  However, shell
+scripts were inadequate as SystemImager matured and its utilities became
+more complex.  Perl, part of most Linux installs and possessing minimal system
+requirements, then replaced shell scripts.  Using Perl, developers have
+been able to generate cleaner, more advanced code.
 
 SystemImager architecture was designed to be open to modification at
-      every level.  The protocol for transferring files during installs
-      and updates is currently ``rsync(1)``, but the modular
-      code easily allows drop-in replacements as is appropriate.  All unicast
-      file transfer mechanisms, including ``rsync(1)`` are
-      implemented in a "pull" fashion, which is generally considered to be
-      superior to a "push," because it is much easier to monitor the state of
-      the receiving system prior to and during the file transfers.
+every level.  The protocol for transferring files during installs
+and updates is currently ``rsync(1)``, but the modular
+code easily allows drop-in replacements as is appropriate.  All unicast
+file transfer mechanisms, including ``rsync(1)`` are
+implemented in a "pull" fashion, which is generally considered to be
+superior to a "push," because it is much easier to monitor the state of
+the receiving system prior to and during the file transfers.
+
+## Versioning
+
+SystemImager releases use an "A.B.C.D" numbering scheme similar to that
+used by the Linux kernel.
+
+### Synopsis
+
+`VERSION.MAJOR.MINOR[.EXTRAVERSION]`
+

@@ -11,10 +11,9 @@ Some typical environments include: Internet server farms, database server farms,
 * [Download and Install](https://github.com/finley/SystemImager/wiki/Package-Repository)
 * [Quick start guide](https://github.com/finley/SystemImager/wiki/QuickStartGuide)
 * [Screenshots](https://github.com/finley/SystemImager/wiki/ScreenShots)
-
+* [Developper_Guidelines](https://github.com/finley/SystemImager/wiki/Developper_Guidelines)
 
 Also see:
 * [GPFS Goodies](https://github.com/finley/GPFS-Goodies/wiki)
 * [HPC Goodies](https://github.com/finley/HPC-Goodies/wiki)
 * [Simple State Manager](https://github.com/finley/SSM)
-* [SystemImager](https://github.com/finley/SystemImager/wiki)

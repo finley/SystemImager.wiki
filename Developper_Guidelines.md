@@ -167,7 +167,7 @@ Use the following template for the subject of your email with a patch:
 
 Where "one-line summary" summarizes the change the patch makes. This
 summary is copied directly into the svn changelog, so make sure that
-your summary is descriptive. "update to latest SVN" or "fix bug" is not
+your summary is descriptive. "update to latest GIT" or "fix bug" is not
 specific enough about what portion of the code is being modified.
 
 Keep your overall subject line under 65 characters or so.
@@ -175,8 +175,8 @@ Keep your overall subject line under 65 characters or so.
 ### Email body contents: description
 
 At the beginning of your email, use as many lines as you wish to describe
-the patch. This text is copied directly into the SVN changelog. Be as
-specific as possible. The `WORST` descriptions possible
+the patch. This text is copied directly into the GIT changelog. Be as
+specific as possible. The **WORST** descriptions possible
 include things like "update Server.pm", "bug fix for Server.pm", or
 "this patch includes updates for the server side. Please apply."
 
@@ -198,12 +198,14 @@ Try to use "git diff" to create patches as it is the easiest way to do so.
 Which this method, you can create patch for a single or multiple file(s).
 This is done in the following way:
 
-`SRCTREE=systemimager-3.9.6
+`
+SRCTREE=systemimager-3.9.6
 MYFILE1=lib/SystemImager/Server.pm
 MYFILE2=lib/SystemImager/Config.pm
 cd $SRCTREE
 vi $MYFILE1 $MYFILE2      # make your change
-git diff $MYFILE1 $MYFILE2 > /tmp/bugfix.patch`
+git diff $MYFILE1 $MYFILE2 > /tmp/bugfix.patch
+`
 
 If it is not possible, then, always uses "diff -urN" to create patches.
 When creating your patch, make sure to create it in "unified diff" format,
@@ -214,22 +216,26 @@ any lower subdirectory.
 
 To create a patch for a single file without git, it is often sufficient to do:
 
-`SRCTREE=systemimager-3.9.6
+`
+SRCTREE=systemimager-3.9.6
 MYFILE=lib/SystemImager/Server.pm
 cd $SRCTREE
 cp $MYFILE $MYFILE.orig
 vi $MYFILE      # make your change
 cd ..
-diff -u $SRCTREE/$MYFILE{.orig,} > /tmp/${MYFILE}.patch`
+diff -u $SRCTREE/$MYFILE{.orig,} > /tmp/${MYFILE}.patch
+`
 
 To create a patch for multiple files without git, you should unpack a "vanilla", or
 unmodified SystemImager source tree, and generate a diff against your own
 source tree. For example:
 
-`MYSRC=/devel/systemimager-3.9.6
+`
+MYSRC=/devel/systemimager-3.9.6
 tar xvjf systemimager-3.9.6.tar.bz2
 mv systemimager-3.9.6 systemimager-3.9.6-vanilla
-diff -urN systemimager-3.9.6-vanilla $MYSRC > /tmp/bugfix.patch`
+diff -urN systemimager-3.9.6-vanilla $MYSRC > /tmp/bugfix.patch
+`
 
 Make sure your patch does not include any extra files which do not belong
 in a patch submission. Make sure to review your patch

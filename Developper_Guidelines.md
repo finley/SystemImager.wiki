@@ -160,3 +160,132 @@ set of patches, then only post say 15 or so at a time and wait for review
 and integration.
 
 ### Email subject format
+
+Use the following template for the subject of your email with a patch:
+
+`[PATCH] one-line summary`
+
+Where "one-line summary" summarizes the change the patch makes. This
+summary is copied directly into the svn changelog, so make sure that
+your summary is descriptive. "update to latest SVN" or "fix bug" is not
+specific enough about what portion of the code is being modified.
+
+Keep your overall subject line under 65 characters or so.
+
+### Email body contents: description
+
+At the beginning of your email, use as many lines as you wish to describe
+the patch. This text is copied directly into the SVN changelog. Be as
+specific as possible. The `WORST` descriptions possible
+include things like "update Server.pm", "bug fix for Server.pm", or
+"this patch includes updates for the server side. Please apply."
+
+If your description starts to get too long, that's a sign that you
+probably need to split up your patch. Include comments you don't wish to
+be in the GIT changelog following a "---" terminator line. The terminator
+must be on a line by itself.
+
+### Name your SystemImager version
+
+It is important to note, either in the subject line or in the patch
+description, the SystemImager version to which this patch applies.
+If the patch does not apply cleanly to the latest SystemImager version,
+it will reduce the chances of your change being accepted.
+
+### Email body contents: patch
+
+Try to use "git diff" to create patches as it is the easiest way to do so.
+Which this method, you can create patch for a single or multiple file(s).
+This is done in the following way:
+
+`SRCTREE=systemimager-3.9.6
+MYFILE1=lib/SystemImager/Server.pm
+MYFILE2=lib/SystemImager/Config.pm
+cd $SRCTREE
+vi $MYFILE1 $MYFILE2      # make your change
+git diff $MYFILE1 $MYFILE2 > /tmp/bugfix.patch`
+
+If it is not possible, then, always uses "diff -urN" to create patches.
+When creating your patch, make sure to create it in "unified diff" format,
+as supplied by the '-u' argument to diff(1).
+
+Patches should be based in the root SystemImager source directory, not in
+any lower subdirectory.
+
+To create a patch for a single file without git, it is often sufficient to do:
+
+`SRCTREE=systemimager-3.9.6
+MYFILE=lib/SystemImager/Server.pm
+cd $SRCTREE
+cp $MYFILE $MYFILE.orig
+vi $MYFILE      # make your change
+cd ..
+diff -u $SRCTREE/$MYFILE{.orig,} > /tmp/${MYFILE}.patch`
+
+To create a patch for multiple files without git, you should unpack a "vanilla", or
+unmodified SystemImager source tree, and generate a diff against your own
+source tree. For example:
+
+`MYSRC=/devel/systemimager-3.9.6
+tar xvjf systemimager-3.9.6.tar.bz2
+mv systemimager-3.9.6 systemimager-3.9.6-vanilla
+diff -urN systemimager-3.9.6-vanilla $MYSRC > /tmp/bugfix.patch`
+
+Make sure your patch does not include any extra files which do not belong
+in a patch submission. Make sure to review your patch
+**after** generated it with diff(1), to ensure accuracy.
+
+The format of the patches made by GIT is compliant with these rules.
+
+If your changes produce a lot of deltas, you may want to look into
+splitting them into individual patches which modify things in logical
+stages. This will facilitate easier reviewing by other SystemImager
+developers, very important if you want your patch accepted.
+
+### E-mail size
+
+Large changes are not appropriate for mailing lists, and some
+maintainers. If your patch, uncompressed, exceeds 40 kB in size, it is
+preferred that you store your patch on an Internet-accessible server, and
+provide instead a URL (link) pointing to your patch.
+
+### No MIME, no links, no compression, no attachments: just plain text
+
+It is important to be able to "quote" your changes, using standard e-mail
+tools, so that they may comment on specific portions of your code. For
+this reason, all patches should be submitting e-mail "inline".
+
+**Be wary of your editor's word-wrap corrupting your patch, if you choose
+to cut-n-paste your patch.**
+
+Do not attach the patch as a MIME attachment, compressed or not. Many
+popular e-mail applications will not always transmit a MIME attachment as
+plain text, making it impossible to comment on your code.
+
+## Tour of the Source Tree
+
+### Makefile Overview
+
+Currently, the make system is a single Makefile that
+includes make snippets from other places in the tree.  This setup allows
+you to easily depend on other make rules but also means all rules
+must exist in a flat namespace.  Notice that the rules and
+variables in each .rul file use a common prefix.  For example,
+every rule in the parted.rul file begins with "parted_", and every
+variable begins with "PARTED_".  Another thing to keep in mind when
+working within this system is that all paths are relevant to the
+toplevel. We may change to a recursive make style build system at
+some point.
+
+### Third Party Software
+
+Obsolete stuff:
+_The SystemImager build system builds a mini Linux distribution called BOEL_
+_that runs on clients during an autoinstall  (See "Additional Installation_
+_Information" in Chapter 3 for more information on BOEL). The `initrd.img`_
+_file contains a subset of BOEL that is small enough to allow a fast startup of the clients_
+_After the client has booted and brought up networking, it receives the_
+_`boel_binaries.tar.gz` file and extracts it over_
+_the root of the filesystem,  providing an additional set of_
+_commands, libraries, and kernel modules that may be needed during the_
+_installation._

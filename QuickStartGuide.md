@@ -19,12 +19,14 @@
 - /etc/httpd/conf.d/systemimager.conf
   - Check access (add "Require ip &lt;your_admin_computer_ip&gt;" if needed)
   - make sure httpd is enabled and running (systemctl enable http; systemctl start http)
-  - Make sure /etc/systemimager/systemimager.json is owned by http (apache).
   - try to access http://&lt;your server or localhost&gt;/
+    You should see the main menu below:
+[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Main_Menu.png|Main Menu]]
+     NOTE: Only the 3 upper icons are effective. The 3 lowers are still stubs as of build 20191219.
   - Click on "SystemImager Configuration" gears icon.
      Edit preferences and save (green checkmark) (defaults (plain green button) is also ok).
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]
-
+     NOTE: To navigate upward, just click on the systemimager logo.
 - /etc/systemimager/systemimager.conf (deprecated by above WebGUI except on golden client)
   - Check if all default values suit your needs and filesystem hierarchy is correct.
 

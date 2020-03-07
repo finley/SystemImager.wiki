@@ -19,6 +19,7 @@
 - /etc/httpd/conf.d/systemimager.conf
   - Check access (add "Require ip &lt;your_admin_computer_ip&gt;" if needed)
   - make sure httpd is enabled and running (systemctl enable http; systemctl start http)
+  - on CentOS-7 / RHEL-7 may have to open up firewall rules to allow port 80 access with "firewall-cmd --permanent --add-port=80/tcp"
   - try to access http://&lt;your server or localhost&gt;/
     You should see the main menu below:
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Main_Menu.png|Main Menu]]

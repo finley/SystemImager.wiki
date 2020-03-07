@@ -4,7 +4,7 @@
 - An installed and supported distro (CentOS-6, CentOS-7, CentOS-8, Fedora-27, Fedora-28, SuSE-42)
 - EPEL repo for rhel-6 and rhel-7
   - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
-  - EPEL-rhel7: rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm
+  - EPEL-rhel7: rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm  (epel point releases may mean this filename changes to epel-release-7-12.noarch.rpm or similar)
   - Fedora: nothing needed
   - SuSE-42: nothing needed so far
   - debian: package not yet complete. (package not working)

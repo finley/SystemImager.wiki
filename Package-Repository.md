@@ -1,5 +1,5 @@
 Note: This page is only for SystemImager stable and unstable releases (none yet released)
-To play with developper builds, just follow the [Quick start guide](https://github.com/finley/SystemImager/wiki/QuickStartGuide)
+To play with developer builds, just follow the [Quick start guide](https://github.com/finley/SystemImager/wiki/QuickStartGuide)
 
 ## Add the repo to your system
 

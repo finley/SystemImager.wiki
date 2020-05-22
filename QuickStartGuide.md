@@ -1,7 +1,7 @@
 # Quick start guide for SystemImager v5 pre
 
 ## Requirements
-- An installed and supported distro (CentOS-6, CentOS-7, CentOS-8, Fedora-27, Fedora-28, SuSE-42)
+- An installed and supported distro (CentOS-6, CentOS-7, CentOS-8, Fedora-27, Fedora-28, openSuSE-15)
 - EPEL repo for rhel-6 and rhel-7
   - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
   - EPEL-rhel7: rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm  (epel point releases may mean this filename changes to epel-release-7-12.noarch.rpm or similar)

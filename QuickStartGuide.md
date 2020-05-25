@@ -6,7 +6,8 @@
   - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
   - EPEL-rhel7: rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm  (epel point releases may mean this filename changes to epel-release-7-12.noarch.rpm or similar)
   - Fedora: nothing needed
-  - SuSE-42: nothing needed so far
+  - openSuSE 15.2: You need packman community repo (for gptfdisk)
+    zypper ar -cfp 90 http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_15.2/ packman
   - debian: package not yet complete. (package not working)
 - all packages needed for booting a network client:
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)

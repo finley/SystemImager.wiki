@@ -4,7 +4,8 @@
 - An installed and supported distro (CentOS-6, CentOS-7, CentOS-8, Fedora-27, Fedora-28, openSuSE-15)
 - EPEL repo for rhel-6 and rhel-7
   - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
-  - EPEL-rhel7: rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm  (epel point releases may mean this filename changes to epel-release-7-12.noarch.rpm or similar)
+  - EPEL-rhel7: yum -y install epel-release
+  - EPEL-rhel8: dnf -y install epel-release ; dnf config-manager --set-enabled PowerTools
   - Fedora: nothing needed
   - openSuSE 15.2: You need packman community repo (for gptfdisk): 
     zypper ar -cfp 90 http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_15.2/ packman

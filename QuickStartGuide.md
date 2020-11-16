@@ -169,6 +169,7 @@ Make sure that /var/lib/tftpboot/{CO7-initrd.img,CO7-kernel} exists if you're us
 
   => Clicking an a client hostname will show the live console:
   [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Client_Console.png|Offline console]]
+  (Page is badly designed and can take a few minutes to render; don't kill it. (recite of this page in in the TODO list)
 
 ## Migrating from previous systemimager versions (versions below 4.9)
 - Changes:

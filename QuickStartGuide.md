@@ -14,7 +14,7 @@
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
 - systemimager packages (deb needs packaging update, though you can build and install from sources once you've installed all deps (at least dracut and dracut-network)
   - For rpm based distro, look for oscar-release rpm in http://www.usablesecurity.net/OSCAR/repos/unstable/ and install it; it'll configure the repo for you. (This repo is subject to change in the future for a SystemImager dedicated one).
-  => example CentOS-7: rpm -ivh http://www.usablesecurity.net/OSCAR/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20200523.el7.noarch.rpm
+  => example CentOS-7: rpm -ivh http://www.usablesecurity.net/OSCAR/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20201106.el7.noarch.rpm
   => example openSuSE 15.2: zypper --no-gpg-checks in http://www.usablesecurity.net/OSCAR/repos/unstable/suse-15-x86_64/oscar-release-6.1.3-0.20200523.noarch.rpm
   - yum -y install systemimager-server dracut-systemimager systemimager-initrd_template systemimager-common systemimager-x86_64boot-standard systemimager-doc systemimager-client
 

@@ -5,7 +5,7 @@
 - EPEL repo for rhel-6 and rhel-7
   - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
   - EPEL-rhel7: yum -y install epel-release
-  - EPEL-rhel-AlmaLinux8: dnf -y install epel-release ; dnf config-manager --set-enabled PowerTools
+  - EPEL-rhel-AlmaLinux8: dnf -y install epel-release ; def -y install dnf-plugins-core; dnf config-manager --set-enabled powertools
   - Fedora: nothing needed
   - openSuSE 15.2: You need packman community repo (for gptfdisk): 
     zypper ar -cfp 90 http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_15.2/ packman

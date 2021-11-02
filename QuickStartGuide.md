@@ -10,13 +10,13 @@
   - openSuSE 15.2: You need packman community repo (for gptfdisk): 
     zypper ar -cfp 90 http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_15.2/ packman
   - debian 10:
-    cat >> /etc/apt/sources.list.d/oscar.list <<EOF
-deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-10-x86_64 dists/buster/binary-amd64/
-EOF
+    cat >> /etc/apt/sources.list.d/oscar.list <<EOF<br/>
+deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-10-x86_64 dists/buster/binary-amd64/<br/>
+EOF<br/>
   - debian 11:
-    cat >> /etc/apt/sources.list.d/oscar.list <<EOF
-deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-11-x86_64 dists/bullseye/binary-amd64/
-EOF
+    cat >> /etc/apt/sources.list.d/oscar.list <<EOF<br/>
+deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-11-x86_64 dists/bullseye/binary-amd64/<br/>
+EOF<br/>
 - all packages needed for booting a network client:
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
 - systemimager packages

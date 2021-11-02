@@ -5,14 +5,21 @@
 - EPEL repo for rhel-6 and rhel-7
   - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
   - EPEL-rhel7: yum -y install epel-release
-  - EPEL-rhel-AlmaLinux8: dnf -y install epel-release ; def -y install dnf-plugins-core; dnf config-manager --set-enabled powertools
+  - EPEL-rhel-AlmaLinux8: dnf -y install epel-release ; dnf -y install dnf-plugins-core; dnf config-manager --set-enabled powertools
   - Fedora: nothing needed
   - openSuSE 15.2: You need packman community repo (for gptfdisk): 
     zypper ar -cfp 90 http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_15.2/ packman
-  - debian: package not yet complete. (package not working)
+  - debian 10:
+    cat >> /etc/apt/sources.list.d/oscar.list <<EOF
+deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-10-x86_64 dists/buster/binary-amd64/
+EOF
+  - debian 11:
+    cat >> /etc/apt/sources.list.d/oscar.list <<EOF
+deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-11-x86_64 dists/bullseye/binary-amd64/
+EOF
 - all packages needed for booting a network client:
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
-- systemimager packages (deb needs packaging update, though you can build and install from sources once you've installed all deps (at least dracut and dracut-network)
+- systemimager packages
   - For rpm based distro, look for oscar-release rpm in http://www.usablesecurity.net/OSCAR/repos/unstable/ and install it; it'll configure the repo for you. (This repo is subject to change in the future for a SystemImager dedicated one).
   => example CentOS-7: rpm -ivh http://www.usablesecurity.net/OSCAR/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20201106.el7.noarch.rpm
   => example openSuSE 15.2: zypper --no-gpg-checks in http://www.usablesecurity.net/OSCAR/repos/unstable/suse-15-x86_64/oscar-release-6.1.3-0.20200523.noarch.rpm
@@ -26,7 +33,7 @@
   - try to access http://&lt;your server or localhost&gt;/
     You should see the main menu below:
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Main_Menu.png|Main Menu]]
-     NOTE: Only the 3 upper icons are effective. The 3 lowers are still stubs as of build 20191219.
+     NOTE: Only the 3 upper icons are effective. The 3 lowers are still stubs as of build 20211029.
   - Click on "SystemImager Configuration" gears icon.
      Edit preferences and save (green checkmark) (defaults (plain green button) is also ok).
 [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]

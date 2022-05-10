@@ -11,18 +11,18 @@
     zypper ar -cfp 90 http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_15.2/ packman
   - debian 10:
     cat >> /etc/apt/sources.list.d/oscar.list <<EOF<br/>
-deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-10-x86_64 dists/buster/binary-amd64/<br/>
+deb [trusted=yes] http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/debian-10-x86_64 dists/buster/binary-amd64/<br/>
 EOF<br/>
   - debian 11:
     cat >> /etc/apt/sources.list.d/oscar.list <<EOF<br/>
-deb [trusted=yes] http://www.usablesecurity.net/OSCAR/repos/unstable/debian-11-x86_64 dists/bullseye/binary-amd64/<br/>
+deb [trusted=yes] http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/debian-11-x86_64 dists/bullseye/binary-amd64/<br/>
 EOF<br/>
 - all packages needed for booting a network client:
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
 - systemimager packages
-  - For rpm based distro, look for oscar-release rpm in http://www.usablesecurity.net/OSCAR/repos/unstable/ and install it; it'll configure the repo for you. (This repo is subject to change in the future for a SystemImager dedicated one).
-  => example CentOS-7: rpm -ivh http://www.usablesecurity.net/OSCAR/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20201106.el7.noarch.rpm
-  => example openSuSE 15.2: zypper --no-gpg-checks in http://www.usablesecurity.net/OSCAR/repos/unstable/suse-15-x86_64/oscar-release-6.1.3-0.20200523.noarch.rpm
+  - For rpm based distro, look for oscar-release rpm in http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/ and install it; it'll configure the repo for you. (This repo is subject to change in the future for a SystemImager dedicated one).
+  => example CentOS-7: rpm -ivh http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/rhel-7-x86_64/oscar-release-6.1.3-0.20201106.el7.noarch.rpm
+  => example openSuSE 15.2: zypper --no-gpg-checks in http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/suse-15-x86_64/oscar-release-6.1.3-0.20200523.noarch.rpm
   - yum -y install systemimager-server dracut-systemimager systemimager-initrd_template systemimager-common systemimager-x86_64boot-standard systemimager-doc systemimager-client
 
 ## Configurations
@@ -32,11 +32,11 @@ EOF<br/>
   - on CentOS-7 / RHEL-7 may have to open up firewall rules to allow port 80 access with "firewall-cmd --permanent --add-port=80/tcp"
   - try to access http://&lt;your server or localhost&gt;/
     You should see the main menu below:
-[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Main_Menu.png|Main Menu]]
+[[http://olivier.lahaye1.free.fr/OSCAR/downloads/screenshots/SystemImager_Main_Menu.png|Main Menu]]
      NOTE: Only the 3 upper icons are effective. The 3 lowers are still stubs as of build 20211029.
   - Click on "SystemImager Configuration" gears icon.
      Edit preferences and save (green checkmark) (defaults (plain green button) is also ok).
-[[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]
+[[http://olivier.lahaye1.free.fr/OSCAR/downloads/screenshots/SystemImager_pref_editor.png|Preferences Editor]]
      NOTE: To navigate upward, just click on the systemimager logo.
 - /etc/systemimager/systemimager.conf (deprecated by above WebGUI except on golden client)
   - Check if all default values suit your needs and filesystem hierarchy is correct.
@@ -172,10 +172,10 @@ Make sure that /var/lib/tftpboot/{CO7-initrd.img,CO7-kernel} exists if you're us
 
   => The clients list is accessible with a web browser pointing to:
     `http://<your server or localhost>/systemimager/`. Click on "Deployment Console".
-  [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Clients_List.png|Clients List]]
+  [[http://olivier.lahaye1.free.fr/OSCAR/downloads/screenshots/SystemImager_Clients_List.png|Clients List]]
 
   => Clicking an a client hostname will show the live console:
-  [[http://www.usablesecurity.net/OSCAR/pkgs/downloads/screenshots/SystemImager_Client_Console.png|Offline console]]
+  [[http://olivier.lahaye1.free.fr/OSCAR/downloads/screenshots/SystemImager_Client_Console.png|Offline console]]
   (Page is badly designed and can take a few minutes to render; don't kill it. (rewrite of this page in in the TODO list)
 
 ## Migrating from previous systemimager versions (versions below 4.9)

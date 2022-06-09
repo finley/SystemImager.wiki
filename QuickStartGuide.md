@@ -14,9 +14,8 @@
 deb [trusted=yes] http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/debian-10-x86_64 dists/buster/binary-amd64/<br/>
 EOF<br/>
   - debian 11:
-    cat >> /etc/apt/sources.list.d/oscar.list <<EOF<br/>
-deb [trusted=yes] http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/debian-11-x86_64 dists/bullseye/binary-amd64/<br/>
-EOF<br/>
+    wget -O- http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/oscar-repo-key.gpg | gpg --dearmor > /usr/share/keyrings/oscar-archive-keyring.gpg<br/>
+    echo "deb [signed-by=/usr/share/keyrings/oscar-archive-keyring.gpg] http://olivier.lahaye1.free.fr/OSCAR/repos/unstable/debian-11-x86_64 bullseye main" > /etc/apt/sources.list.d/oscar.list<br/>
 - all packages needed for booting a network client:
   - DHCP server, tftp-server, PXE binaries (syslinux-tftpboot)
 - systemimager packages

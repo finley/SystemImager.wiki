@@ -1,11 +1,12 @@
 # Quick start guide for SystemImager v5 pre
 
 ## Requirements
-- An installed and supported distro (CentOS-6 (obsolete), CentOS-7, CentOS-8 Stream, AlmaLinux-8, Fedora-28 (obsolete), openSuSE-15)
+- An installed and supported distro (CentOS-6 (obsolete), CentOS-7, CentOS-8 Stream, AlmaLinux-8, AlmaLinux-9, Fedora-28 (obsolete), openSuSE-15)
 - EPEL repo for rhel-6 and rhel-7
   - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
   - EPEL-rhel7: yum -y install epel-release
   - EPEL-rhel-AlmaLinux8: dnf -y install epel-release ; dnf -y install dnf-plugins-core; dnf config-manager --set-enabled powertools
+  - EPEL-rhel-AlmaLinux9: dnf -y install epel-release ; dnf -y install dnf-plugins-core; dnf config-manager --set-enabled crb; dnf config-manager --set-enabled plus
   - Fedora: nothing needed
   - openSuSE 15.2: You need packman community repo (for gptfdisk): 
     zypper ar -cfp 90 http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_15.2/ packman

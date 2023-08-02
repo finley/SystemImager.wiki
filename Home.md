@@ -8,7 +8,9 @@ It can also be used to ensure safe production deployments. By saving your curren
 
 Some typical environments include: Internet server farms, database server farms, high performance clusters, computer labs, and corporate desktop environments. 
 
+<!--
 * [Download and Install](https://github.com/finley/SystemImager/wiki/Package-Repository)
+-->
 * [Quick start guide](https://github.com/finley/SystemImager/wiki/QuickStartGuide)
 * [Screenshots](https://github.com/finley/SystemImager/wiki/ScreenShots)
 * [Developper_Guidelines](https://github.com/finley/SystemImager/wiki/Developper_Guidelines)

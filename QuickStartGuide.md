@@ -2,8 +2,8 @@
 
 ## Requirements
 - An installed and supported distro (CentOS: 6 and 7 (obsoletes), AlmaLinux and clones (both x86_64 or aarch64): 8.x, 9.x and 10.x, Any fedora (build from src.rpm), all currently supported Debian and Ubuntu, openSuSE: 15.x)
-- EPEL repo for rhel-6 and reel-7
-  - EPEL-rhel6: rpm -ivh https://dl.fedoraproject.org/pub/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
+- Extra repositories requirements
+  - EPEL-rhel6: rpm -ivh https://archives.fedoraproject.org/pub/archive/epel/6/x86_64/Packages/e/epel-release-6-8.noarch.rpm
   - EPEL-rhel7: yum -y install epel-release
   - EPEL-rhel-AlmaLinux8: dnf -y install epel-release ; dnf -y install dnf-plugins-core; dnf config-manager --set-enabled powertools
   - EPEL-rhel-AlmaLinux9: dnf -y install epel-release ; dnf -y install dnf-plugins-core; dnf config-manager --set-enabled crb; dnf config-manager --set-enabled plus
@@ -72,6 +72,12 @@
 >     Added image-servers as 172.17.0.2 in subnet 172.17.0.0/24
 >     Added boot-servers as 172.17.0.2 in subnet 172.17.0.0/24
 >     Added tmpfs-staging as /sysroot/tmp`
+
+   Check the generated / updated config: `kea-dhcp4 -T /tmp/kea-dhcp4.conf`
+
+   Install the file as /etc/kea/kea-dhcp4.conf
+
+   start/restart the service: `systemctl restart kea-dhcp4`
 
 - PXE
   - /usr/sbin/si_mkbootserver
